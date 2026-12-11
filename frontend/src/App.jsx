@@ -12,7 +12,7 @@ function App() {
   const [safeSites, setSafeSites] = useState(0);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/history")
+    fetch(`${import.meta.env.VITE_API_URL}/api/history`)
       .then((res) => res.json())
       .then((data) => {
         if (!Array.isArray(data)) return;
@@ -33,7 +33,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/latest")
+    fetch(`${import.meta.env.VITE_API_URL}/api/latest`)
       .then((res) => res.json())
       .then((data) => {
         if (data && data.id) {
@@ -55,7 +55,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/scan",
+        `${import.meta.env.VITE_API_URL}/api/scan`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -356,7 +356,7 @@ function App() {
   className="download-report-btn"
   onClick={() => {
     window.open(
-      `http://127.0.0.1:8000/api/report/${result.id}`,
+      `${import.meta.env.VITE_API_URL}/api/report/${result.id}`,
       "_blank"
     );
   }}
